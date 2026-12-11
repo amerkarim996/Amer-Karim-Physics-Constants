@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-physics-constants",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Physics constants and material data with heat calculations for Thanawiya physics, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
