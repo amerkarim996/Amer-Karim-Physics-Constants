@@ -1,62 +1,56 @@
 # Amer Karim — Physics Constants
 
-A searchable sheet of the constants the Thanawiya physics course uses, plus the
-material data for the heat chapter and two calculations: heating a body and
-melting or boiling it.
+The sheet of constants a Thanawiya physics paper quotes, as a working page: every constant with its symbol,
+its Arabic and English name, its value, its unit and the group it belongs to, a search that works in either
+language, and the derived quantities that come from combining them.
 
-Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Physics-Constants/>
+Live page: <https://amerkarim996.github.io/Amer-Karim-Physics-Constants/>
 
-## What is in it
-
-29 constants in seven groups (universal, gravitation, quantum, particles,
-electromagnetism, thermal, astronomy), each with its symbol, value and unit, and
-marked exact where it is defined exactly rather than measured. Eleven materials
-with density, specific heat capacity, and latent heats where they apply.
-
-Values are the CODATA / SI defining values, the same numbers as the standard
-data booklet. The gravitational entry carries the note that the syllabus value
-9.8 m/s² is what the calculators on the site use, so the two do not get mixed
-up.
+Every number on the page comes from `lib.js`, the same file the test suite runs, so the page and the tests
+cannot drift apart.
 
 ## What it does
 
-- search by name or symbol, in any case, subscripts included (`ε₀` and `eps0`
-  both find the permittivity);
-- filter by group;
-- heat a mass: Q = mcΔT;
-- melt or boil a mass: Q = mL;
-- print very small and very large numbers the way the formula sheet writes them.
+- **Twenty constants** in five groups (mechanics, electricity, heat, atom, waves): c, G, g, h, e, mₑ, mₚ, mₙ,
+  Nₐ, k, R, ε₀, μ₀, σ, F, u, atm, Mₑ, Rₑ and the latent heat of fusion of ice, each with its unit.
+- **A search** by symbol (`h`, `G`), by Arabic name (`بلانك`, `الجذب`) or by English name (`avogadro`), and the
+  whole table when the box is left empty.
+- **The case matters**: `g` is the Earth's field at 9.80665 m/s² and `G` is the gravitational constant at
+  6.674 × 10⁻¹¹ N m²/kg². An exact symbol match answers first, and a lower-case query that could mean two
+  constants is refused with both named instead of guessing.
+- **A calculation from the constants**: the energy and frequency of a photon of a given wavelength, and
+  electron volts in joules (1 eV = 1.602176634 × 10⁻¹⁹ J).
+- **A consistency check**: R against Nₐk, F against Nₐe, c against 1/√(ε₀μ₀) and the Coulomb constant against
+  1/4πε₀, with the relative difference printed for each. A table that disagreed with itself would show up here.
+
+## Worked cases
+
+- A 500 nm photon: 3.9724 × 10⁻¹⁹ J, which is 2.4797 eV, at 5.9958 × 10¹⁴ Hz.
+- 13.6 eV is 2.17896 × 10⁻¹⁸ J, the ionisation energy of hydrogen.
+- R from Nₐk comes out 8.314462618, exactly the R in the table.
+
+## What it does not do
+
+No unit conversion beyond the two above, no significant-figure rounding on the stored values (they are the
+quoted values, printed in full), and no user-added constants: the table is fixed and tested.
 
 ## Why the numbers can be trusted
 
-`lib.js` holds the data and the maths and is loaded by both the page and the
-test suite. The suite checks the defining values exactly, and then checks the
-constants against each other where physics fixes the relation: R = N_A k_B,
-Faraday = N_A e, eV = e, ħ = h/2π, the Coulomb constant = 1/4πε₀, and the molar
-volume at STP = R·273.15/atm. A table of constants that only agrees with itself
-would pass a weaker test; this one has to agree with the equations too. It also
-checks every entry is complete and in a known group, the search, the material
-lookup, the heat calculations, and the power-of-ten printer.
+`lib.js` holds the table and the maths, and is loaded by both the page and the suite. The suite checks that
+every constant has a symbol, both names, a unit and a number, that the table carries at least eighteen of them,
+the lookups by symbol including the case of g against G, the searches in Arabic and English, the grouping, the
+four self-consistency relations to six figures, the photon and electron-volt calculations, every refusal, and
+that the file defines its global in a bare context with no module.
 
-## Run it
-
-```sh
-git clone https://github.com/amerkarim114-hab/Amer-Karim-Physics-Constants.git
-cd Amer-Karim-Physics-Constants
-node --test        # 10 tests, Node 18 or newer
 ```
-
-Open `index.html` in a browser for the page. No build step, no network calls.
+npm test
+```
 
 ## Files
 
-- `lib.js` — the constants, the materials, search and the heat formulas (UMD: `require("./lib.js")` in Node, `ConstLib` in the browser).
-- `index.html` — the page: search, the sheet, and the two calculators.
-- `test/physics-constants.test.mjs` — data and maths tests, plus page wiring.
-- `.github/workflows/ci.yml` — runs the suite on Node 18, 20 and 22.
+- `lib.js` — the table and the maths, no DOM, works in the page and in Node.
+- `index.html` — the page, three sections, Arabic labels, symbols and numbers isolated left to right.
+- `test/constants.test.mjs` — the suite.
+- `.github/workflows/ci.yml` — runs the suite on Node 18, 20 and 22 and checks the page still loads `lib.js`.
 
-## Licence
-
-MIT. See `LICENSE`.
-
-Built by Amer Karim.
+MIT licensed.
